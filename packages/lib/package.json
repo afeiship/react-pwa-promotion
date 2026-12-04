@@ -1,7 +1,7 @@
 {
   "name": "@jswork/react-pwa-promotion",
   "description": "A tiny React update prompt: pure UI core plus /vite and /native adapters.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "main": "dist/index.cjs.js",
   "module": "dist/index.esm.js",
   "types": "dist/index.d.ts",
