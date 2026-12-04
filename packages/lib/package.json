@@ -1,6 +1,6 @@
 {
   "name": "@jswork/react-pwa-promotion",
-  "description": "A tiny React update prompt for Vite PWA (vite-plugin-pwa).",
+  "description": "A tiny React update prompt: pure UI core plus /vite and /native adapters.",
   "version": "1.0.25",
   "main": "dist/index.cjs.js",
   "module": "dist/index.esm.js",
@@ -23,11 +23,14 @@
     "react-dom": "^18.2.0",
     "sass": "^1.69.5",
     "tsup": "^7.2.0",
-    "typescript": "^5.2.2"
+    "typescript": "^5.2.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-window": "^7.0.0"
   },
   "peerDependencies": {
     "react": ">=18",
-    "react-dom": ">=18"
+    "react-dom": ">=18",
+    "vite-plugin-pwa": ">=0.17.0"
   },
   "publishConfig": {
     "access": "public",
@@ -40,6 +43,40 @@
     "vite",
     "vite-plugin-pwa",
     "serviceworker",
-    "update"
-  ]
+    "update",
+    "webpack",
+    "rspress",
+    "rslib"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js",
+      "default": "./dist/index.esm.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.esm.js",
+      "require": "./dist/vite.cjs.js"
+    },
+    "./native": {
+      "types": "./dist/native.d.ts",
+      "import": "./dist/native.esm.js",
+      "require": "./dist/native.cjs.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./dist/style.css": "./dist/style.css",
+    "./package.json": "./package.json",
+    "./*": "./*"
+  },
+  "style": "dist/style.css",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependenciesMeta": {
+    "vite-plugin-pwa": {
+      "optional": true
+    }
+  }
 }

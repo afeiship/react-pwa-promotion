@@ -1,10 +1,16 @@
 # @jswork/react-pwa-promotion
 
-> 极简 React PWA 新版本更新提示组件：纯 UI、不绑定构建工具，由宿主（如 vite-plugin-pwa）提供 Service Worker 状态，共同完成"发现新版本 → 立即更新 / 稍后"的升级提示流程。
+> React PWA 新版本更新提示。内核是纯 UI（受控 open），另有两个薄适配入口：`/vite`（内部 useRegisterSW，Vite 场景零 wiring）、`/native`（自己 register，适用于 Rslib / Rspress / webpack / 手写 sw.js）。三个入口共用组件与样式，产物独立打包。
 
 组件不往 DOM 注入 `<style>`，样式全部由独立 CSS 文件控制，使用方需在入口引入一次 `@jswork/react-pwa-promotion/dist/style.css`。主题定制通过覆盖 `.react-pwa-promotion` 上的 `--rpwa-*` CSS 自定义属性实现（背景、文字、圆角、阴影、按钮配色等）。支持中英文默认文案（`lang` prop，未传时跟随 `navigator.language`），并内置无障碍属性（`role="dialog"`、`aria-live="polite"`）与 `prefers-reduced-motion` 动画降级。
 
-唯一导出：默认组件 `PwaUpdatePrompt`，Props（定义于 `src/types.ts`）：
+三个入口：
+
+- `@jswork/react-pwa-promotion` — 纯 UI，默认导出 `PwaUpdatePrompt`，需自己给 `open` / `onUpdate`
+- `@jswork/react-pwa-promotion/vite` — 默认导出 `PwaUpdatePrompt`，内部接 `virtual:pwa-register/react`；要求宿主 `registerType: 'prompt'` + `injectRegister: null`；额外用 `pollInterval` 轮询
+- `@jswork/react-pwa-promotion/native` — 默认导出 `PwaUpdatePrompt`，自己 `register(swUrl, { scope })`，监听 updatefound → waiting → `postMessage({ type: 'SKIP_WAITING' })` → controllerchange 刷新；`swUrl` 默认 `sw.js`（按 `document.baseURI` 解析），可用 `skipWaitingMessage` 换自定义协议
+
+Props（定义于 `src/types.ts`）：
 
 - `open: boolean` — 是否有新版本待更新，由宿主 SW 状态提供
 - `onUpdate: () => void` — 点击「重启完成更新」，宿主负责让新 SW 接管并刷新
@@ -14,10 +20,14 @@
 - `theme?: PwaUpdateTheme` — 内置主题，默认 `'default'`；可选 `'weiyun'`（微云风卡片：280px、标题+描述+通栏主按钮、右上角关闭）/ `'toast'`（深色渐变胶囊条：勾 + 单行文案 + 胶囊按钮，窄屏堆叠成卡片）
 - `lang?: PwaUpdateLang` — `'zh-CN' | 'en-US'`，决定默认文案与 aria lang
 - `version?: string` — 新版本号，传入后以 badge 显示在标题旁（原样展示）；点击「立即更新」后按钮进入 loading 并禁用，顶部出现假进度条
+- `pollInterval?: number` — 轮询检查新版本的间隔 ms，默认 0 关闭（/vite 与 /native 内置轮询，主入口需自己触发）
+- `swUrl?: string` / `scope?: string` / `skipWaitingMessage?: unknown` — 仅 /native
 
 ## Documentation
 
-- [README](README.md): 安装、与 vite-plugin-pwa 配合的完整用法示例、Props 表、特性说明
+- [README](README.md): 三个入口的选择与用法（Vite / 非 Vite / 完全自定义）、Props 表、构建说明
+- [Vite 入口](src/vite.tsx): 消费 `virtual:pwa-register/react`，把 needRefresh / updateServiceWorker 接到 UI
+- [Native 入口](src/native.tsx): 自注册 SW + updatefound 检测 + SKIP_WAITING 接管刷新
 
 ## Source
 
@@ -36,7 +46,7 @@
 
 ## Configuration
 
-- [package.json](package.json): 包元信息，双格式产物入口（cjs / esm / d.ts）；`build = tsup && sass src/styles/style.scss dist/style.css`
+- [package.json](package.json): `exports` 暴露 `.` / `./vite` / `./native` / `./style.css`（保留 `./*` 通配），`sideEffects: ["**/*.css"]`，`vite-plugin-pwa` 为 optional peer；`build = tsup && sass src/styles/style.scss dist/style.css`
 - [tsup 构建配置](tsup.config.ts): 仅 JS 产物（cjs + esm + d.ts）；CSS 由全局/本地 sass 编译（`@use` 内联 + 嵌套展开 + compressed）
 
 ## Optional

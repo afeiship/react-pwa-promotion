@@ -10,7 +10,7 @@ export default defineConfig({
     // 检测到新版本不自动刷新，由 PwaUpdatePrompt 决定何时更新
     VitePWA({
       registerType: 'prompt',
-      injectRegister: null, // example 里用 useRegisterSW 自行注册
+      injectRegister: null, // 注册交给包里的 /vite 入口（内部 useRegisterSW），避免重复注册
       manifest: {
         name: 'react-pwa-promotion example',
         short_name: 'pwa-promotion',
