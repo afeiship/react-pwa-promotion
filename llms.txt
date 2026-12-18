@@ -46,10 +46,10 @@ Props（定义于 `src/types.ts`）：
 
 ## Configuration
 
-- [package.json](package.json): `exports` 暴露 `.` / `./vite` / `./native` / `./style.css`（保留 `./*` 通配），`sideEffects: ["**/*.css"]`，`vite-plugin-pwa` 为 optional peer；`build = tsup && sass src/styles/style.scss dist/style.css`
-- [tsup 构建配置](tsup.config.ts): 仅 JS 产物（cjs + esm + d.ts）；CSS 由全局/本地 sass 编译（`@use` 内联 + 嵌套展开 + compressed）
+- [package.json](package.json): `exports` 暴露 `.` / `./vite` / `./native` / `./style.css`（保留 `./*` 通配），`sideEffects: ["**/*.css"]`，`vite-plugin-pwa` 为 optional peer；`build = rslib && sass src/styles/style.scss dist/style.css`
+- [rslib 构建配置](rslib.config.ts): bundleless 模式保留三个入口模块结构，产出 ESM + d.ts；`virtual:pwa-register/react` 的 import 原样保留给消费方 Vite 解析；CSS 由 sass 单独编译为 `dist/style.css`
 
 ## Optional
 
-- [示例应用](../example/README.md): Vite + vite-plugin-pwa（`registerType: 'prompt'`）完整示例，演示真实 SW 更新链路
-- [仓库根 README](../../README.md): monorepo 结构与 pnpm 命令说明
+- [文档站](__sites__/): Rspress 站点，`jsx preview` 演示三个入口的用法
+- [仓库根 README](README.md): 单包工程（rslib + Rspress + Rstest）命令说明

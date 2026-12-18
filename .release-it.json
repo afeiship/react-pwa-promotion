@@ -1,0 +1,20 @@
+{
+  "git": {
+    "changelog": "git log --pretty=format:\"* %s (%h)\" ${from}...${to}",
+    "requireCleanWorkingDir": false,
+    "requireBranch": false,
+    "requireUpstream": true,
+    "requireCommits": false,
+    "tagName": "v${version}"
+  },
+  "hooks": {
+    "after:init": ["t2k"],
+    "after:bump": ["pnpm run build"]
+  },
+  "github": {
+    "release": true,
+    "releaseName": "v${version}",
+    "skipChecks": true,
+    "releaseNotes": "git log --no-merges --pretty=format:\"* %s %h\" ${latestTag ? latestTag + '...master' : 'HEAD'}"
+  }
+}

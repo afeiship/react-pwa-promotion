@@ -1,0 +1,70 @@
+---
+title: 介绍
+---
+
+# react-pwa-promotion
+
+轻量 React 新版本更新提示。内核是纯 UI（受控 `open`），另有两个薄适配入口：`/vite`（内部 `useRegisterSW`，Vite 零接线）与 `/native`（自己注册 SW，适用于 Rslib / Rspress / webpack / 手写 sw.js）。
+
+下方预览的是**核心 UI 组件**（受控 `open`），点击按钮切换显示状态：
+
+```jsx preview
+import { useState } from 'react';
+import PwaUpdatePrompt from '@jswork/react-pwa-promotion';
+import '@jswork/react-pwa-promotion/style.css';
+
+export default () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-6">
+      <button
+        type="button"
+        className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm text-white"
+        onClick={() => setOpen(true)}
+      >
+        预览更新提示
+      </button>
+      <PwaUpdatePrompt
+        open={open}
+        theme="weiyun"
+        lang="zh-CN"
+        version="v1.1.1"
+        onUpdate={() => setOpen(false)}
+        onDismiss={() => setOpen(false)}
+      />
+    </div>
+  );
+};
+```
+
+## 三个入口
+
+| 入口 | 场景 | 谁注册 SW | 你需要写的东西 |
+| --- | --- | --- | --- |
+| `@jswork/react-pwa-promotion` | 自定义 / 状态已自己掌握 | 你自己 | `open` + `onUpdate` |
+| `@jswork/react-pwa-promotion/vite` | Vite + `vite-plugin-pwa` | 插件 | 只有一个组件，无 props 也行 |
+| `@jswork/react-pwa-promotion/native` | Rslib / Rspress / webpack / 手写 `sw.js` | 组件自己 `register()` | 传 `swUrl`（可选 `scope`） |
+
+三个入口共用同一套组件、主题和样式，产物各自独立，互不牵连。
+
+## 安装
+
+```bash
+pnpm add @jswork/react-pwa-promotion
+```
+
+样式独立成包，需在入口引入一次：
+
+```ts
+import '@jswork/react-pwa-promotion/style.css';
+```
+
+## 命令
+
+```bash
+pnpm dev         # Rspress 文档站开发服务器（默认端口 4321）
+pnpm build       # 构建库到 dist/（ESM + d.ts + style.css）
+pnpm test        # Rstest 测试
+pnpm typecheck   # 类型检查
+pnpm docs:build  # 构建静态文档站到 doc_build/
+```

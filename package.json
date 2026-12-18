@@ -1,20 +1,100 @@
 {
-  "name": "react-pwa-promotion",
-  "homepage": "https://js.work",
-  "version": "1.0.0",
-  "description": "A tiny React update prompt for Vite PWA (vite-plugin-pwa).",
-  "private": true,
-  "packageManager": "pnpm@11.24.0",
-  "workspaces": [
-    "packages/*"
+  "name": "@jswork/react-pwa-promotion",
+  "version": "1.1.1",
+  "description": "A tiny React update prompt: pure UI core plus /vite and /native adapters.",
+  "homepage": "https://afeiship.github.io/react-pwa-promotion/",
+  "license": "MIT",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
+    },
+    "./native": {
+      "types": "./dist/native.d.ts",
+      "default": "./dist/native.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./dist/style.css": "./dist/style.css",
+    "./package.json": "./package.json",
+    "./*": "./*"
+  },
+  "style": "dist/style.css",
+  "sideEffects": [
+    "**/*.css"
   ],
-  "dependencies": {},
+  "files": [
+    "dist",
+    "llms.txt"
+  ],
   "scripts": {
-    "dev": "pnpm --filter example dev",
-    "predocs": "rm -rf docs",
-    "docs": "pnpm --filter example build",
-    "postdocs": "cp -R packages/example/dist docs",
-    "ln:build": "pnpm --filter @jswork/react-pwa-promotion build",
-    "ln:publish": "pnpm --filter @jswork/react-pwa-promotion release"
-  }
+    "build": "rslib && sass --no-source-map --style=compressed src/styles/style.scss dist/style.css && node scripts/banner-css.mjs",
+    "dev": "sass --no-source-map --style=compressed src/styles/style.scss __sites__/component.css && rspress dev",
+    "test": "rstest",
+    "test:watch": "rstest --watch",
+    "typecheck": "tsc --noEmit",
+    "docs:build": "sass --no-source-map --style=compressed src/styles/style.scss __sites__/component.css && rspress build && node scripts/stamp.mjs",
+    "docs:preview": "rspress preview",
+    "release": "release-it"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "vite-plugin-pwa": ">=0.17.0"
+  },
+  "peerDependenciesMeta": {
+    "vite-plugin-pwa": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@jswork/build-stamp": "1.0.1",
+    "@rsbuild/plugin-react": "^2.1.1",
+    "@rsbuild/plugin-sass": "^2.1.0",
+    "@rsbuild/plugin-tailwindcss": "^2.0.5",
+    "@rslib/core": "^1.1.1",
+    "@rspress/core": "^2.1.6",
+    "@rspress/plugin-api-docgen": "^2.1.6",
+    "@rspress/plugin-preview": "^2.1.6",
+    "@rstest/adapter-rslib": "^0.12.6",
+    "@rstest/core": "^0.12.6",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^20.14.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "release-it": "^21.0.2",
+    "sass": "^1.69.5",
+    "typescript": "^6.0.3",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.22.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "component",
+    "pwa",
+    "react",
+    "vite",
+    "vite-plugin-pwa",
+    "serviceworker",
+    "update",
+    "webpack",
+    "rspress",
+    "rslib"
+  ]
 }

@@ -1,0 +1,91 @@
+# PwaUpdatePrompt
+
+新版本更新提示组件，提供三种内置主题与六种预设位置。文档示例使用 Tailwind CSS 编写布局，重点看 `PwaUpdatePrompt` 的用法。
+
+## 三种主题
+
+`default` 紧凑卡片、`weiyun` 微云风卡片、`toast` 深色胶囊条。下方切换主题预览 UI：
+
+```jsx preview
+import { useState } from 'react';
+import PwaUpdatePrompt from '@jswork/react-pwa-promotion';
+
+const themes = ['default', 'weiyun', 'toast'];
+
+export default () => {
+  const [theme, setTheme] = useState('default');
+  const [key, setKey] = useState(0);
+  return (
+    <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="flex gap-2">
+        {themes.map((t) => (
+          <button
+            key={t}
+            type="button"
+            className="rounded-lg bg-slate-100 px-3 py-1 text-sm"
+            onClick={() => { setTheme(t); setKey((k) => k + 1); }}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      <p className="text-sm text-slate-500">当前主题：{theme}（提示常驻显示以便预览）</p>
+      <PwaUpdatePrompt
+        key={key}
+        open
+        theme={theme}
+        lang="zh-CN"
+        onUpdate={() => {}}
+        onDismiss={() => {}}
+      />
+    </div>
+  );
+};
+```
+
+## Vite 入口
+
+`vite-plugin-pwa` 配 `registerType: 'prompt'` + `injectRegister: null`，组件内部接 `useRegisterSW`：
+
+```tsx
+import PwaUpdatePrompt from '@jswork/react-pwa-promotion/vite';
+
+export default function App() {
+  return <PwaUpdatePrompt pollInterval={30 * 60 * 1000} position="bottom-center" />;
+}
+```
+
+## Native 入口
+
+非 Vite（Rslib / Rspress / webpack / 手写 sw.js）场景，组件自己注册 SW：
+
+```tsx
+import PwaUpdatePrompt from '@jswork/react-pwa-promotion/native';
+
+export default function Layout() {
+  return <PwaUpdatePrompt swUrl="/sw.js" scope="/" pollInterval={60_000} />;
+}
+```
+
+`swUrl` 默认 `sw.js`，按 `document.baseURI` 解析，子路径部署安全。点更新后组件发送 `{ type: 'SKIP_WAITING' }`，等 `controllerchange` 再刷新。自定义协议可用 `skipWaitingMessage` 替换。
+
+## 纯 UI 入口（受控）
+
+完全自己掌握 SW 状态：
+
+```tsx
+import { useRegisterSW } from 'virtual:pwa-register/react';
+import PwaUpdatePrompt from '@jswork/react-pwa-promotion';
+
+const { needRefresh: [needRefresh, setNeedRefresh], updateServiceWorker } = useRegisterSW();
+
+<PwaUpdatePrompt
+  open={needRefresh}
+  onUpdate={() => void updateServiceWorker(true)}
+  onDismiss={() => setNeedRefresh(false)}
+/>;
+```
+
+## API
+
+<API moduleName="PwaUpdatePrompt" />

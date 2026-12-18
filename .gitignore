@@ -1,17 +1,18 @@
+# Dependencies
 node_modules
-bower_components
-coverage
-npm-debug.log
-yarn.lock
-package-lock.json
+
+# Build output
+dist/
+doc_build/
+# Docs-only compiled component stylesheet (generated from src/styles/style.scss)
+__sites__/component.css
+
+# Local
 .DS_Store
+*.local
+*.log*
 
-
-# vscode
-.vscode
-.history
+# IDE
+.vscode/*
+!.vscode/extensions.json
 .idea
-
-# python cache
-__pycache__
-dist

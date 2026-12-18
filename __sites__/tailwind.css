@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+
+/* Rspress 通过 html.dark 切换暗色模式 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 组件样式仍由库本体提供，这里只做文档站全局引入 */
+@import './component.css';
