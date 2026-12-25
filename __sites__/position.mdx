@@ -20,13 +20,13 @@ import PositionMatrix from './_components/position-matrix';
 | 预设值 | 锚点样式（相对视口） | 入场动画 |
 | --- | --- | --- |
 | `top-left` | `top: 16px; left: 16px` | `react-pwa-promotion-in-top` |
-| `top-center` | `top: 16px; left: 50%; transform: translateX(-50%)` | `react-pwa-promotion-in-top-center` |
+| `top-center` | `top: 16px; left: 0; right: 0; margin-inline: auto` | `react-pwa-promotion-in-top` |
 | `top-right`（默认） | `top: 16px; right: 16px` | `react-pwa-promotion-in-top` |
 | `bottom-left` | `bottom: 16px; left: 16px` | `react-pwa-promotion-in` |
-| `bottom-center` | `bottom: 16px; left: 50%; transform: translateX(-50%)` | `react-pwa-promotion-in-bottom-center` |
+| `bottom-center` | `bottom: 16px; left: 0; right: 0; margin-inline: auto` | `react-pwa-promotion-in` |
 | `bottom-right` | `bottom: 16px; right: 16px` | `react-pwa-promotion-in` |
 
-居中变体使用 `translateX(-50%)` 保持水平居中，动画关键帧也带有对应的位移，避免入场时跳动。
+居中变体使用 `left/right: 0` + `margin-inline: auto` 实现水平居中，并按内容自适应宽度（toast 为 `fit-content`，上限 `calc(100% - 32px)`）。相比 `left: 50% + translateX(-50%)`，不会把 `width: auto` 元素的可用宽度压缩到容器一半，避免在窄视口或嵌入式舞台中裁切按钮；动画也只需垂直位移，不再占用 `transform`。
 
 ## 自定义坐标
 

@@ -13,10 +13,10 @@ export interface PositionPreset {
 
 export const POSITIONS: PositionPreset[] = [
   { value: 'top-left', label: '左上', anchor: 'top: 16px; left: 16px', animation: 'in-top' },
-  { value: 'top-center', label: '顶部居中', anchor: 'top: 16px; left: 50%; translateX(-50%)', animation: 'in-top-center' },
+  { value: 'top-center', label: '顶部居中', anchor: 'top: 16px; left: 0; right: 0; margin-inline: auto', animation: 'in-top' },
   { value: 'top-right', label: '右上（默认）', anchor: 'top: 16px; right: 16px', animation: 'in-top' },
   { value: 'bottom-left', label: '左下', anchor: 'bottom: 16px; left: 16px', animation: 'in' },
-  { value: 'bottom-center', label: '底部居中', anchor: 'bottom: 16px; left: 50%; translateX(-50%)', animation: 'in-bottom-center' },
+  { value: 'bottom-center', label: '底部居中', anchor: 'bottom: 16px; left: 0; right: 0; margin-inline: auto', animation: 'in' },
   { value: 'bottom-right', label: '右下', anchor: 'bottom: 16px; right: 16px', animation: 'in' }
 ];
 

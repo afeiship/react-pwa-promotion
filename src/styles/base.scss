@@ -43,11 +43,12 @@ $p: react-pwa-promotion;
     bottom: 16px;
   }
 
+  /* 居中用 left/right:0 + margin auto：避免 left:50% 让 auto 宽度元素只剩一半可用空间 */
   &.#{$p}--bottom-center {
-    left: 50%;
+    left: 0;
+    right: 0;
     bottom: 16px;
-    transform: translateX(-50%);
-    animation-name: react-pwa-promotion-in-bottom-center;
+    margin-inline: auto;
   }
 
   &.#{$p}--top-right {
@@ -63,10 +64,11 @@ $p: react-pwa-promotion;
   }
 
   &.#{$p}--top-center {
-    left: 50%;
+    left: 0;
+    right: 0;
     top: 16px;
-    transform: translateX(-50%);
-    animation-name: react-pwa-promotion-in-top-center;
+    margin-inline: auto;
+    animation-name: react-pwa-promotion-in-top;
   }
 
   &__progress {
@@ -215,30 +217,6 @@ $p: react-pwa-promotion;
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes react-pwa-promotion-in-bottom-center {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes react-pwa-promotion-in-top-center {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(-50%);
   }
 }
 

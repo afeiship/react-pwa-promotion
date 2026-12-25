@@ -14,8 +14,8 @@ $p: react-pwa-promotion;
   display: flex;
   align-items: center;
   gap: 10px;
-  width: auto;
-  max-width: calc(100vw - 32px);
+  width: fit-content;
+  max-width: calc(100% - 32px);
   padding: 10px 14px 10px 22px;
   font-size: 14px;
 
