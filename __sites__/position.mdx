@@ -1,0 +1,85 @@
+---
+title: 位置系统
+---
+
+import { Link } from '@rspress/core/theme';
+import PositionMatrix from './_components/position-matrix';
+
+# 位置系统
+
+`position` 支持 **六个预设位置** 与 **自定义 CSSProperties** 两种形态，默认 `'top-right'`。
+
+## 六种预设 × 三种风格
+
+切换下方风格，观察同一锚点下 `default` / `weiyun` / `toast` 的呈现差异；所有舞台均通过 `transform` 隔离了 `position: fixed`，不会遮挡页面。
+
+<PositionMatrix />
+
+## 预设对照表
+
+| 预设值 | 锚点样式（相对视口） | 入场动画 |
+| --- | --- | --- |
+| `top-left` | `top: 16px; left: 16px` | `react-pwa-promotion-in-top` |
+| `top-center` | `top: 16px; left: 50%; transform: translateX(-50%)` | `react-pwa-promotion-in-top-center` |
+| `top-right`（默认） | `top: 16px; right: 16px` | `react-pwa-promotion-in-top` |
+| `bottom-left` | `bottom: 16px; left: 16px` | `react-pwa-promotion-in` |
+| `bottom-center` | `bottom: 16px; left: 50%; transform: translateX(-50%)` | `react-pwa-promotion-in-bottom-center` |
+| `bottom-right` | `bottom: 16px; right: 16px` | `react-pwa-promotion-in` |
+
+居中变体使用 `translateX(-50%)` 保持水平居中，动画关键帧也带有对应的位移，避免入场时跳动。
+
+## 自定义坐标
+
+传入样式对象时，组件不再添加位置预设类，而是把对象直接作为根元素 `style`：
+
+```jsx preview
+import { useState } from 'react';
+import PwaUpdatePrompt from '@jswork/react-pwa-promotion';
+import '@jswork/react-pwa-promotion/style.css';
+
+export default () => {
+  const [x, setX] = useState(24);
+  const [y, setY] = useState(60);
+  return (
+    <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+      <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+        <label className="flex items-center gap-2">
+          left
+          <input type="range" min={8} max={120} value={x} onChange={(e) => setX(Number(e.target.value))} />
+          {x}px
+        </label>
+        <label className="flex items-center gap-2">
+          top
+          <input type="range" min={8} max={120} value={y} onChange={(e) => setY(Number(e.target.value))} />
+          {y}px
+        </label>
+      </div>
+      <div className="rpwa-stage rounded-xl border border-slate-200" style={{ height: 230 }}>
+        <div className="rpwa-stage__dots" />
+        <PwaUpdatePrompt
+          open
+          position={{ left: x, top: y }}
+          theme="default"
+          lang="zh-CN"
+          version="v1.1.1"
+          onUpdate={() => {}}
+          onDismiss={() => {}}
+        />
+      </div>
+    </div>
+  );
+};
+```
+
+```tsx
+<PwaUpdatePrompt position={{ left: 40, top: 80 }} theme="default" />
+```
+
+## 实践要点
+
+- 提示根元素为 `position: fixed`、`z-index: 9999`，默认按浏览器视口定位，不受页面滚动影响。
+- 移动端可避开刘海 / 底部手势条：用自定义对象设置 `bottom: 'calc(16px + env(safe-area-inset-bottom))'`。
+- 在文档预览、嵌入卡片或iframe 等需要「局部视口」的场景，可给祖先元素加 `transform: translateZ(0)` 或 `contain: paint`，使 `fixed` 相对于该容器定位（本页舞台即采用该技巧）。
+- 若需自定义坐标同时保留入场动画，可传预设位置并用 `className` 覆盖锚点，或在自定义类中声明 `animation-name`。
+
+下一步：前往 <Link to="/themes">主题与风格</Link> 查看三套主题与 CSS 变量换肤，或回到 <Link to="/playground">交互控制台</Link> 自由组合。

@@ -51,5 +51,5 @@ Props（定义于 `src/types.ts`）：
 
 ## Optional
 
-- [文档站](__sites__/): Rspress 站点，`jsx preview` 演示三个入口的用法
+- [文档站](__sites__/): Rspress 站点，含交互控制台（位置 × 主题 × CSS 变量换肤、实时代码生成）、六种位置矩阵、三套主题对比、集成指南与 API 参考
 - [仓库根 README](README.md): 单包工程（rslib + Rspress + Rstest）命令说明

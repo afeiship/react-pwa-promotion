@@ -1,8 +1,34 @@
 [
-  "index",
   {
     "type": "file",
-    "name": "react-pwa-promotion",
-    "label": "PwaUpdatePrompt"
-  }
+    "name": "index",
+    "label": "概览"
+  },
+  {
+    "type": "section-header",
+    "label": "交互体验"
+  },
+  {
+    "type": "file",
+    "name": "playground",
+    "label": "交互控制台"
+  },
+  {
+    "type": "divider"
+  },
+  {
+    "type": "section-header",
+    "label": "样式与定位"
+  },
+  "position",
+  "themes",
+  {
+    "type": "divider"
+  },
+  {
+    "type": "section-header",
+    "label": "集成"
+  },
+  "guides",
+  "api"
 ]

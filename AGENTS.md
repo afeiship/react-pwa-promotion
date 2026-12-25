@@ -19,6 +19,8 @@
 - 测试放 `__tests__/`，用 `@rstest/core` 的全局 `describe/it/expect`（`globals: true`），不要引 vitest；`__tests__/rstest.setup.ts` 里注册 jest-dom matchers 与 `afterEach(cleanup)`，别删。
 - Rstest 的 mock 工具是**运行时全局 `rs`**（`rs.fn` / `rs.mocked` / `rs.clearAllMocks`），不要从 `@rstest/core` import `vi`（会得到 undefined）。模块 mock 用 `rs.mock(path, { spy: true })`。
 - 文档站根目录是 `__sites__`（不是 `docs/`）。demo 写在 `jsx preview` 代码块里，`export default` 一个无 props 的组件；文档里的包名 import 通过 Rspress 别名指向 `src/`，改源码即时生效。
+- `__sites__/_components/` 放文档站共享交互组件（Playground / 位置矩阵 / 主题画廊 / Stage），**必须用 `_` 前缀目录**：Rspress 会把根目录下非 `_` 前缀的 `.ts/.tsx` 识别为页面路由并触发 SSG 报错。`site.css` 为文档站专属样式，与 `component.css`（库样式）分开由 `tailwind.css` 引入。
+- 多提示并排预览依赖 `.rpwa-stage` 的 `transform: translateZ(0)`：为内部 `position: fixed` 建立包含块，避免提示覆盖整页。
 - 文档站开发/预览端口在 `rspress.config.ts` 的 `builderConfig.server.port` 固定为 4321。
 - 组件 SCSS 不能与 Tailwind v4 混编：文档站通过 `sass` 把 `src/styles/style.scss` 预编译到 `__sites__/component.css`（已 gitignore），由 `__sites__/tailwind.css` 引入；`dev` / `docs:build` 脚本自动先编译。
 - 文档站对自身三个入口用 Rspress alias 指向源码（`native`/`vite`/`style.css` 的精确路径必须先于主包名），`virtual:pwa-register/react` 只在 bundleless 产物里保留 import，由消费方 Vite 解析。

@@ -1,0 +1,45 @@
+---
+title: 交互控制台
+---
+
+import Playground from './_components/playground';
+
+# 交互控制台
+
+同时调节 **位置（position）**、**风格（theme）**、**皮肤（--rpwa-*）**、**语言与版本号**，实时查看效果并复制生成代码。
+
+<Playground />
+
+## 位置与风格如何协同
+
+`PwaUpdatePrompt` 的根元素类名由三部分拼装而成（见 `src/components/pwa-update-prompt.tsx`）：
+
+```tsx
+const classes = joinClasses(
+  'react-pwa-promotion',          // 1. 基础结构 + 默认主题变量（base.scss）
+  themes[theme].className,        // 2. 主题类：react-pwa-promotion--default / weiyun / toast
+  typeof position === 'string'
+    ? `react-pwa-promotion--${position}` // 3. 位置类：六个预设锚点 + 入场动画
+    : undefined,
+  className                       // 4. 自定义覆盖类
+);
+```
+
+因此控制显示效果只需要两个正交参数：
+
+1. **位置决定「在哪、怎么进场」**：传预设字符串时挂载 `.react-pwa-promotion--<position>`，由 `base.scss` 设置 `top/right/bottom/left`、`transform` 与对应入场动画；传 `CSSProperties` 对象时跳过预设类，直接以内联 `style` 覆盖坐标。
+2. **风格决定「长什么样」**：`theme` 决定布局组件（`card` 或 `bar`）与主题类；再叠加 `--rpwa-*` CSS 变量或自定义 `className` 完成换肤。
+
+二者互不干扰，6 × 3 = 18 种内置组合开箱即用，叠加自定义皮肤后可按业务扩展。
+
+## 覆盖优先级
+
+| 优先级 | 来源 | 示例 | 说明 |
+| --- | --- | --- | --- |
+| 低 | 根类变量 | `.react-pwa-promotion` | `base.scss` 定义的默认值 |
+| 中 | 主题类 | `.react-pwa-promotion--toast` | 覆盖背景、圆角、字体、按钮等 |
+| 中 | 位置类 | `.react-pwa-promotion--bottom-center` | 覆盖锚点与 `animation-name` |
+| 高 | 自定义皮肤类 | `.rpwa-skin.react-pwa-promotion` | 双类选择器高于主题单类，且同样适用于 toast |
+| 最高 | 内联 `position` 对象 | `position={{ left: 40, top: 40 }}` | 直接写在根元素 `style` 上，跳过位置预设类 |
+
+> 注意：`position` 传对象时不会生成任何位置预设类，也没有对应的入场动画名；如需自定义位置又保留动画，可用预设类加 `className` 覆盖锚点。

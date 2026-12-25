@@ -1,0 +1,87 @@
+---
+title: 主题与风格
+---
+
+import { Link } from '@rspress/core/theme';
+import ThemeGallery from './_components/theme-gallery';
+
+# 主题与风格
+
+`theme` 控制**布局与默认视觉变量**，位置由 `position` 独立控制。三套内置主题共用同一套中英文文案与位置类，可任意组合。
+
+## 三套主题对比
+
+<ThemeGallery />
+
+## 内置主题一览
+
+| 主题 | 布局组件 | 宽度 / 形态 | 样式文件 | 适用场景 |
+| --- | --- | --- | --- | --- |
+| `default` | `layout-card.tsx` | 240px 紧凑卡片，右下小按钮 | `src/styles/base.scss` | 工具站、后台，尽量少打扰 |
+| `weiyun` | `layout-card.tsx` | 280px 卡片，标题 + 描述 + 通栏主按钮 + 右上角关闭 | `src/styles/weiyun.scss` | 面向普通用户的产品更新提示 |
+| `toast` | `layout-bar.tsx` | 深色渐变胶囊条，≤639px 堆叠成小卡片 | `src/styles/toast.scss` | 全站通知风格，植入感强 |
+
+## CSS 变量参考
+
+所有主题都通过根元素上的 `--rpwa-*` 自定义属性驱动，可用更高优先级的类名覆盖：
+
+| 变量 | 默认值（`default`） | 说明 |
+| --- | --- | --- |
+| `--rpwa-bg` | `#fff` | 背景色（toast 为渐变） |
+| `--rpwa-color` | `#111827` | 主文字色 |
+| `--rpwa-muted` | `#6b7280` | 描述文字色 |
+| `--rpwa-border` | `#e5e7eb` | 边框色 |
+| `--rpwa-radius` | `8px` | 容器圆角 |
+| `--rpwa-radius-sm` | `4px` | 按钮圆角 |
+| `--rpwa-shadow` | `0 8px 24px rgba(0,0,0,.12)` | 阴影 |
+| `--rpwa-accent` | `#6366f1` | 强调色（焦点框等） |
+| `--rpwa-hover-bg` | `#f3f4f6` | 轻量悬停背景 / 版本号徽标 |
+| `--rpwa-btn-primary-bg` | `#111827` | 主按钮背景 |
+| `--rpwa-btn-primary-color` | `#fff` | 主按钮文字色 |
+| `--rpwa-btn-primary-bg-hover` | `#374151` | 主按钮悬停背景 |
+| `--rpwa-progress-bg` | `var(--rpwa-accent)` | 顶部更新进度条颜色 |
+
+## 自定义皮肤配方
+
+无需改动组件库，传入 `className` 并用双类选择器覆盖变量即可（双类优先级高于主题单类，对 `default` / `weiyun` / `toast` 均生效）：
+
+```tsx
+import PwaUpdatePrompt from '@jswork/react-pwa-promotion';
+import '@jswork/react-pwa-promotion/style.css';
+import './my-skin.css';
+
+<PwaUpdatePrompt
+  open
+  theme="weiyun"
+  position="bottom-center"
+  className="rpwa-skin"
+/>;
+```
+
+```css
+/* my-skin.css */
+.rpwa-skin.react-pwa-promotion {
+  --rpwa-bg: #0f172a;
+  --rpwa-color: #f8fafc;
+  --rpwa-muted: #94a3b8;
+  --rpwa-border: #1e293b;
+  --rpwa-hover-bg: #1e293b;
+  --rpwa-btn-primary-bg: #38bdf8;
+  --rpwa-btn-primary-color: #0f172a;
+  --rpwa-btn-primary-bg-hover: #7dd3fc;
+  --rpwa-accent: #38bdf8;
+  --rpwa-progress-bg: #38bdf8;
+}
+```
+
+> 暗色模式建议通过 `.dark .rpwa-skin.react-pwa-promotion` 或 `prefers-color-scheme` 媒体查询单独声明，避免影响浅色页面。
+
+## 新增内置主题（源码级扩展）
+
+如需把新风格沉淀进组件库，按以下步骤添加：
+
+1. 在 `src/themes/<name>.ts` 定义 `ThemeDefinition`（`className`、`layout: 'card' | 'bar'`、`closeButton` 等），并注册到 `src/themes/index.ts` 的 `themes` 映射与 `PwaUpdateTheme` 类型。
+2. 在 `src/styles/<name>.scss` 用 Sass BEM 嵌套编写样式，并在 `src/styles/style.scss` 中 `@use`。
+3. 文档站会自动从 `src/styles/style.scss` 编译 `__sites__/component.css`；本页的 <Link to="/playground">交互控制台</Link> 与新主题矩阵即可直接预览。
+
+相关实现见 <Link to="/api">API 参考</Link> 与 <Link to="/guides">集成指南</Link>。

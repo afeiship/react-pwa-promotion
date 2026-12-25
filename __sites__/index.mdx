@@ -1,37 +1,119 @@
 ---
-title: 介绍
+title: 概览
 ---
 
-# react-pwa-promotion
+import { Link } from '@rspress/core/theme';
 
-轻量 React 新版本更新提示。内核是纯 UI（受控 `open`），另有两个薄适配入口：`/vite`（内部 `useRegisterSW`，Vite 零接线）与 `/native`（自己注册 SW，适用于 Rslib / Rspress / webpack / 手写 sw.js）。
+<div className="rpwa-hero">
+  <span className="rpwa-hero__eyebrow">React · PWA · Service Worker</span>
+  <h1 className="rpwa-hero__title">react-pwa-promotion</h1>
+  <p className="rpwa-hero__desc">
+    轻量 React 新版本更新提示。内核是纯 UI（受控 <code>open</code>），另有两个薄适配入口：<code>/vite</code> 零接线、
+    <code>/native</code> 自注册 Service Worker。通过 <b>位置（position）</b> × <b>风格（theme / --rpwa-*）</b>
+    两个正交维度，自由组合出适合不同产品的提示形态。
+  </p>
+  <div className="rpwa-hero__actions">
+    <Link className="rpwa-btn rpwa-btn--primary" to="/playground">打开交互控制台 →</Link>
+    <Link className="rpwa-btn" to="/position">六种位置</Link>
+    <Link className="rpwa-btn" to="/themes">三套主题</Link>
+    <Link className="rpwa-btn" to="/api">API 参考</Link>
+  </div>
+  <div className="rpwa-badges">
+    <span className="rpwa-badge rpwa-badge--dot">v1.1.1</span>
+    <span className="rpwa-badge">React ≥ 18</span>
+    <span className="rpwa-badge">3 entries</span>
+    <span className="rpwa-badge">6 positions</span>
+    <span className="rpwa-badge">3 themes</span>
+    <span className="rpwa-badge">MIT</span>
+  </div>
+</div>
 
-下方预览的是**核心 UI 组件**（受控 `open`），点击按钮切换显示状态：
+<div className="rpwa-features">
+  <div className="rpwa-feature">
+    <div className="rpwa-feature__icon">⌖</div>
+    <h3 className="rpwa-feature__title">六个预设位置</h3>
+    <p className="rpwa-feature__desc">上下 × 左中右固定定位，配套方向感知入场动画；也可传 CSSProperties 自定义坐标。</p>
+  </div>
+  <div className="rpwa-feature">
+    <div className="rpwa-feature__icon">◈</div>
+    <h3 className="rpwa-feature__title">三套内置风格</h3>
+    <p className="rpwa-feature__desc">default 紧凑卡片、weiyun 微云风卡片、toast 深色胶囊条，卡片与横条两种布局。</p>
+  </div>
+  <div className="rpwa-feature">
+    <div className="rpwa-feature__icon">✦</div>
+    <h3 className="rpwa-feature__title">CSS 变量换肤</h3>
+    <p className="rpwa-feature__desc">通过 --rpwa-* 覆盖背景、圆角、阴影与主按钮配色，无需改动组件库源码。</p>
+  </div>
+  <div className="rpwa-feature">
+    <div className="rpwa-feature__icon">↻</div>
+    <h3 className="rpwa-feature__title">三种接入方式</h3>
+    <p className="rpwa-feature__desc">纯 UI 受控 / Vite 插件适配 / 原生 SW 注册，共用一套组件与样式。</p>
+  </div>
+</div>
+
+<div className="rpwa-section">
+  <span className="rpwa-section__kicker">Live preview</span>
+  <h2 className="rpwa-section__title">位置 × 风格，即时切换</h2>
+  <p className="rpwa-section__desc">
+    提示组件本身是 <code>position: fixed</code>；下方用带 <code>transform</code> 的舞台把它限制在预览框内，
+    因此可以安全地并排查看任意组合。完整控件请前往 <a href="/playground">交互控制台</a>。
+  </p>
+</div>
 
 ```jsx preview
 import { useState } from 'react';
 import PwaUpdatePrompt from '@jswork/react-pwa-promotion';
 import '@jswork/react-pwa-promotion/style.css';
 
+const positions = ['top-right', 'top-center', 'bottom-center', 'bottom-left'];
+const themes = ['default', 'weiyun', 'toast'];
+
 export default () => {
-  const [open, setOpen] = useState(false);
+  const [position, setPosition] = useState('top-right');
+  const [theme, setTheme] = useState('weiyun');
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6">
-      <button
-        type="button"
-        className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm text-white"
-        onClick={() => setOpen(true)}
-      >
-        预览更新提示
-      </button>
-      <PwaUpdatePrompt
-        open={open}
-        theme="weiyun"
-        lang="zh-CN"
-        version="v1.1.1"
-        onUpdate={() => setOpen(false)}
-        onDismiss={() => setOpen(false)}
-      />
+    <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+      <div className="flex flex-wrap gap-2">
+        {positions.map((p) => (
+          <button
+            key={p}
+            type="button"
+            className={position === p
+              ? 'rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white'
+              : 'rounded-lg bg-slate-100 px-2.5 py-1 text-xs text-slate-600'}
+            onClick={() => setPosition(p)}
+          >
+            {p}
+          </button>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {themes.map((t) => (
+          <button
+            key={t}
+            type="button"
+            className={theme === t
+              ? 'rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-medium text-white'
+              : 'rounded-lg bg-slate-100 px-2.5 py-1 text-xs text-slate-600'}
+            onClick={() => setTheme(t)}
+          >
+            theme={t}
+          </button>
+        ))}
+      </div>
+      <div className="rpwa-stage rounded-xl border border-slate-200" style={{ height: 230 }}>
+        <div className="rpwa-stage__dots" />
+        <PwaUpdatePrompt
+          key={position + theme}
+          open
+          position={position}
+          theme={theme}
+          lang="zh-CN"
+          version="v1.1.1"
+          onUpdate={() => {}}
+          onDismiss={() => {}}
+        />
+      </div>
     </div>
   );
 };
@@ -45,7 +127,7 @@ export default () => {
 | `@jswork/react-pwa-promotion/vite` | Vite + `vite-plugin-pwa` | 插件 | 只有一个组件，无 props 也行 |
 | `@jswork/react-pwa-promotion/native` | Rslib / Rspress / webpack / 手写 `sw.js` | 组件自己 `register()` | 传 `swUrl`（可选 `scope`） |
 
-三个入口共用同一套组件、主题和样式，产物各自独立，互不牵连。
+三个入口共用同一套组件、主题和样式，产物各自独立，互不牵连。详见 [集成指南](/guides)。
 
 ## 安装
 
@@ -58,6 +140,16 @@ pnpm add @jswork/react-pwa-promotion
 ```ts
 import '@jswork/react-pwa-promotion/style.css';
 ```
+
+## 样式控制速览
+
+组件的类名与 CSS 变量结构如下，理解这三层即可任意控制外观：
+
+| 层级 | 控制方式 | 作用 | 文档 |
+| --- | --- | --- | --- |
+| 定位层 | `position` 预设字符串 / `CSSProperties` | 添加 `.react-pwa-promotion--<position>` 或内联坐标，决定锚点与入场动画 | [位置系统](/position) |
+| 表现层 | `theme` 预设 | 添加 `.react-pwa-promotion--<theme>`，决定卡片 / 横条布局与默认变量 | [主题与风格](/themes) |
+| 覆盖层 | `className` + `--rpwa-*` | 以更高优先级覆盖配色、圆角、阴影、按钮样式 | [主题与风格](/themes) |
 
 ## 命令
 

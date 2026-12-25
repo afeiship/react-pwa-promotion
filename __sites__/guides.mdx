@@ -1,0 +1,110 @@
+---
+title: 集成指南
+---
+
+import { Link } from '@rspress/core/theme';
+
+# 集成指南
+
+三个入口共用同一套组件、主题和位置系统，产物各自独立。按 Service Worker 的注册方式选择入口即可。
+
+## 选择入口
+
+| 入口 | 场景 | 谁注册 SW | 最小用法 |
+| --- | --- | --- | --- |
+| `@jswork/react-pwa-promotion` | 自定义 / 状态已自己掌握 | 你自己 | `open` + `onUpdate` |
+| `@jswork/react-pwa-promotion/vite` | Vite + `vite-plugin-pwa` | 插件 | 无 props 也可 |
+| `@jswork/react-pwa-promotion/native` | Rslib / Rspress / webpack / 手写 `sw.js` | 组件自己 `register()` | 传 `swUrl`（可选 `scope`） |
+
+样式需在应用入口引入一次：`import '@jswork/react-pwa-promotion/style.css';`
+
+## Vite 入口
+
+`vite.config.ts` 配 `registerType: 'prompt'` + `injectRegister: null`（避免与 `/vite` 内部的 `useRegisterSW` 重复注册）：
+
+```ts
+import { VitePWA } from 'vite-plugin-pwa';
+
+export default defineConfig({
+  plugins: [react(), VitePWA({ registerType: 'prompt', injectRegister: null })]
+});
+```
+
+`src/vite-env.d.ts`：
+
+```ts
+/// <reference types="vite-plugin-pwa/client" />
+```
+
+`App.tsx` —— 位置与风格直接作为 props 组合：
+
+```tsx
+import PwaUpdatePrompt from '@jswork/react-pwa-promotion/vite';
+import '@jswork/react-pwa-promotion/style.css';
+
+export default function App() {
+  return (
+    <PwaUpdatePrompt
+      pollInterval={30 * 60 * 1000}
+      position="bottom-center"
+      theme="toast"
+      lang="zh-CN"
+      version="v1.2.0"
+    />
+  );
+}
+```
+
+## Native 入口
+
+非 Vite（Rslib / Rspress / webpack / 手写 `sw.js`）场景，组件自己注册 SW：
+
+```tsx
+import PwaUpdatePrompt from '@jswork/react-pwa-promotion/native';
+
+export default function Layout() {
+  return (
+    <PwaUpdatePrompt
+      swUrl="/sw.js"
+      scope="/"
+      pollInterval={60_000}
+      position="top-right"
+      theme="weiyun"
+    />
+  );
+}
+```
+
+- `swUrl` 默认 `sw.js`，按 `document.baseURI` 解析，子路径部署安全。
+- 检测到更新后点击按钮，组件发送 `{ type: 'SKIP_WAITING' }`，等 `controllerchange` 再刷新；自定义 SW 协议可用 `skipWaitingMessage` 替换。
+- 逻辑链路：`register()` → `updatefound` → 新 SW `installed` 且当前页面已有 controller → 弹出提示 → `SKIP_WAITING` → `controllerchange` → `location.reload()`。
+
+## 纯 UI 入口（受控）
+
+完全自己掌握 SW 状态，只把 UI 挂到状态上：
+
+```tsx
+import { useRegisterSW } from 'virtual:pwa-register/react';
+import PwaUpdatePrompt from '@jswork/react-pwa-promotion';
+import '@jswork/react-pwa-promotion/style.css';
+
+const { needRefresh: [needRefresh, setNeedRefresh], updateServiceWorker } = useRegisterSW();
+
+<PwaUpdatePrompt
+  open={needRefresh}
+  position="bottom-right"
+  theme="default"
+  onUpdate={() => void updateServiceWorker(true)}
+  onDismiss={() => setNeedRefresh(false)}
+/>;
+```
+
+## 轮询说明
+
+`pollInterval` 单位为毫秒，默认 `0`（关闭）；`> 0` 时组件自动检查新版本并弹出提示，可与受控 `open` 取或。页面隐藏时暂停轮询，切回可见时立即检查一次。生产环境建议 `30min ~ 1h`，过短会频繁请求 SW 脚本。
+
+## 本站在生产环境如何工作
+
+文档站自身通过 `__sites__/_pwa-update.tsx` 使用 `/native` 入口注册 `__sites__/public/sw.js`，并固定 `theme="weiyun"`、`position="top-right"`。`scripts/stamp.mjs` 会把同一个构建戳写入 HTML 与 `sw.js`，确保每次发版 SW 字节变化、更新提示能被触发。
+
+想调整提示的位置与风格？前往 <Link to="/playground">交互控制台</Link> 试出满意组合，再按 <Link to="/position">位置系统</Link> 与 <Link to="/themes">主题与风格</Link> 的对照表填入项目即可。
