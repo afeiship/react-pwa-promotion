@@ -102,10 +102,10 @@ export const SKIN_RECIPES: SkinRecipe[] = [
 ];
 
 /** 生成高优先级皮肤样式：双类选择器优先级高于主题单类选择器 */
-export function skinCss(vars: Record<string, string>): string {
+export function skinCss(vars: Record<string, string>, className = 'rpwa-skin'): string {
   const entries = Object.entries(vars);
   if (!entries.length) return '';
-  return `.rpwa-skin.react-pwa-promotion {\n${entries
+  return `.${className}.react-pwa-promotion {\n${entries
     .map(([key, value]) => `  ${key}: ${value};`)
     .join('\n')}\n}`;
 }

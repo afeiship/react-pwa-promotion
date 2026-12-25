@@ -4,7 +4,9 @@ import type { PwaUpdatePosition, PwaUpdateTheme } from '@jswork/react-pwa-promot
 import Stage from './stage';
 import { POSITIONS, SKIN_RECIPES, THEMES, skinCss } from './presets';
 
-/** 三套主题 × 任一位置的并排对比，以及 --rpwa-* 皮肤配方实时预览 */
+const NIGHT_RECIPE = SKIN_RECIPES.find((r) => r.id === 'night') ?? SKIN_RECIPES[0];
+
+/** 三套主题 + 自定义皮肤（2×2）× 任一位置的并排对比，以及 --rpwa-* 皮肤配方实时预览 */
 export default function ThemeGallery() {
   const [position, setPosition] = useState<PwaUpdatePosition>('bottom-right');
   const [recipeId, setRecipeId] = useState('none');
@@ -17,7 +19,7 @@ export default function ThemeGallery() {
     <div>
       <div className="rpwa-panel" style={{ marginBottom: 14 }}>
         <div className="rpwa-panel__title">
-          <span>统一位置，对比三套主题</span>
+          <span>统一位置，对比三套主题与自定义皮肤</span>
           <span className="rpwa-panel__hint">position = &quot;{position}&quot;</span>
         </div>
         <div className="rpwa-seg">
@@ -34,9 +36,10 @@ export default function ThemeGallery() {
         </div>
       </div>
 
-      <div className="rpwa-grid-3">
+      {/* 2×2 舞台：更宽的视口保证 weiyun 与 toast 不被裁切，位置变化清晰可见 */}
+      <div className="rpwa-grid-2">
         {THEMES.map((t) => (
-          <Stage key={t.value} label={t.label} meta={t.layout} height={215}>
+          <Stage key={t.value} label={t.label} meta={t.layout} height={225}>
             <PwaUpdatePrompt
               open
               position={position}
@@ -48,6 +51,19 @@ export default function ThemeGallery() {
             />
           </Stage>
         ))}
+        <Stage label="custom · 暗夜皮肤" meta="skin" height={225}>
+          <style>{skinCss(NIGHT_RECIPE.vars, 'rpwa-skin-night')}</style>
+          <PwaUpdatePrompt
+            open
+            position={position}
+            theme="weiyun"
+            lang={lang}
+            version="v1.1.1"
+            className="rpwa-skin-night"
+            onUpdate={() => {}}
+            onDismiss={() => {}}
+          />
+        </Stage>
       </div>
 
       <div className="rpwa-section">

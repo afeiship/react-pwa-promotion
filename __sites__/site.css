@@ -308,18 +308,6 @@ html.rp-dark {
   gap: 14px;
 }
 
-.rpwa-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.rpwa-grid-6 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
 /* ---------- Controls ---------- */
 .rpwa-panel {
   padding: 16px;
@@ -690,9 +678,7 @@ html.rp-dark {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .rpwa-layout,
-  .rpwa-grid-3,
-  .rpwa-grid-6 {
+  .rpwa-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -704,9 +690,7 @@ html.rp-dark {
 
   .rpwa-features,
   .rpwa-layout,
-  .rpwa-grid-2,
-  .rpwa-grid-3,
-  .rpwa-grid-6 {
+  .rpwa-grid-2 {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -37,9 +37,10 @@ export default function PositionMatrix() {
         </div>
       </div>
 
-      <div className="rpwa-grid-6">
+      {/* 2 列宽舞台，避免窄列裁切卡片导致位置差异难以辨认 */}
+      <div className="rpwa-grid-2">
         {POSITIONS.map((p) => (
-          <Stage key={p.value} label={p.label} meta={p.value} height={200}>
+          <Stage key={p.value} label={p.label} meta={p.value} height={220}>
             <PwaUpdatePrompt
               open
               position={p.value}
