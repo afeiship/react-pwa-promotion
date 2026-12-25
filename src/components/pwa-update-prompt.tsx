@@ -63,6 +63,7 @@ export default function PwaUpdatePrompt({
     preset && `${CLASS_NAME}--${position}`,
     className
   );
+  const closeLabel = resolvedLang === 'zh-CN' ? '关闭' : 'Close';
   const common = {
     className: classes,
     style: typeof position === 'string' ? undefined : (position as CSSProperties),
@@ -87,13 +88,19 @@ export default function PwaUpdatePrompt({
     <div {...common}>
       <PwaProgress active={updating} />
       {themeDef.layout === 'bar' ? (
-        <BarLayout copy={copy} updating={updating} onDismiss={dismiss} onUpdate={update} />
+        <BarLayout
+          copy={copy}
+          closeLabel={closeLabel}
+          updating={updating}
+          onDismiss={dismiss}
+          onUpdate={update}
+        />
       ) : (
         <CardLayout
           copy={copy}
           version={version}
           closeButton={themeDef.closeButton}
-          closeLabel={resolvedLang === 'zh-CN' ? '关闭' : 'Close'}
+          closeLabel={closeLabel}
           updating={updating}
           onDismiss={dismiss}
           onUpdate={update}

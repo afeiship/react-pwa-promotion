@@ -7,12 +7,13 @@ import { CheckIcon, CloseIcon, RefreshIcon } from './icons';
 
 interface Props {
   copy: UpdateCopy;
+  closeLabel: string;
   updating: boolean;
   onDismiss: () => void;
   onUpdate: () => void;
 }
 
-export default function BarLayout({ copy, updating, onDismiss, onUpdate }: Props) {
+export default function BarLayout({ copy, closeLabel, updating, onDismiss, onUpdate }: Props) {
   return (
     <>
       <div className={`${CLASS_NAME}__icon`} aria-hidden="true">
@@ -22,7 +23,7 @@ export default function BarLayout({ copy, updating, onDismiss, onUpdate }: Props
       <button
         type="button"
         className={`${CLASS_NAME}__close`}
-        aria-label="Close"
+        aria-label={closeLabel}
         onClick={onDismiss}>
         <CloseIcon size={14} />
       </button>

@@ -114,7 +114,7 @@ const { needRefresh: [needRefresh, setNeedRefresh], updateServiceWorker } = useR
 
 | 主题 | 布局 | 样式文件 |
 | --- | --- | --- |
-| `default` | 240px 紧凑卡片，底部右对齐小按钮 | `src/styles/base.scss` |
+| `default` | 240px 紧凑卡片，右上角关闭 + 底部右对齐小按钮 | `src/styles/base.scss` |
 | `weiyun` | 280px 卡片，标题 + 描述 + 通栏主按钮 | `src/styles/weiyun.scss` |
 | `toast` | 深色渐变胶囊条，≤639px 堆叠成小卡片 | `src/styles/toast.scss` |
 

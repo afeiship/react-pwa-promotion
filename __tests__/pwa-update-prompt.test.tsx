@@ -34,10 +34,15 @@ describe('PwaUpdatePrompt', () => {
     expect(onUpdate).toHaveBeenCalledTimes(1);
   });
 
-  it('calls onDismiss when the close button is clicked', () => {
-    const onDismiss = rs.fn();
-    render(<PwaUpdatePrompt open lang="zh-CN" theme="weiyun" onDismiss={onDismiss} />);
-    fireEvent.click(screen.getByLabelText('关闭'));
-    expect(onDismiss).toHaveBeenCalledTimes(1);
+  it('renders a close button and calls onDismiss for every built-in theme', () => {
+    for (const theme of ['default', 'weiyun', 'toast'] as const) {
+      const onDismiss = rs.fn();
+      const { unmount } = render(
+        <PwaUpdatePrompt open lang="zh-CN" theme={theme} onDismiss={onDismiss} />
+      );
+      fireEvent.click(screen.getByLabelText('关闭'));
+      expect(onDismiss).toHaveBeenCalledTimes(1);
+      unmount();
+    }
   });
 });

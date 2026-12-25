@@ -85,6 +85,35 @@ $p: react-pwa-promotion;
     font-size: 13px;
     font-weight: 600;
     margin-bottom: 2px;
+    padding-right: 22px;
+  }
+
+  &__close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: var(--rpwa-muted);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover {
+      color: var(--rpwa-color);
+      background: var(--rpwa-hover-bg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--rpwa-accent);
+      outline-offset: 1px;
+    }
   }
 
   &__version {

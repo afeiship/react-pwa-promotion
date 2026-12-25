@@ -37,6 +37,10 @@ $p: react-pwa-promotion;
   }
 
   .#{$p}__close {
+    /* 覆盖 base.scss 的绝对定位，回到横条 flex 流中 */
+    position: static;
+    top: auto;
+    right: auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -53,6 +57,11 @@ $p: react-pwa-promotion;
     &:hover {
       color: #fff;
       background: rgba(255, 255, 255, 0.12);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #93c5fd;
+      outline-offset: 1px;
     }
   }
 

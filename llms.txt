@@ -17,7 +17,7 @@ Props（定义于 `src/types.ts`）：
 - `onDismiss: () => void` — 点击关闭 / ×
 - `position?: PwaUpdatePosition | CSSProperties` — 六种预设（`'top-right'`（默认）| `'top-center'` | `'top-left'` | `'bottom-center'` | `'bottom-right'` | `'bottom-left'`）或传样式对象自定义坐标
 - `className?: string` — 追加根类名
-- `theme?: PwaUpdateTheme` — 内置主题，默认 `'default'`；可选 `'weiyun'`（微云风卡片：280px、标题+描述+通栏主按钮、右上角关闭）/ `'toast'`（深色渐变胶囊条：勾 + 单行文案 + 胶囊按钮，窄屏堆叠成卡片）
+- `theme?: PwaUpdateTheme` — 内置主题，默认 `'default'`（240px 紧凑卡片，右上角关闭 + 右下小按钮）；可选 `'weiyun'`（微云风卡片：280px、标题+描述+通栏主按钮、右上角关闭）/ `'toast'`（深色渐变胶囊条：勾 + 单行文案 + 关闭 + 胶囊按钮，窄屏堆叠成卡片）；三套主题均带关闭按钮
 - `lang?: PwaUpdateLang` — `'zh-CN' | 'en-US'`，决定默认文案与 aria lang
 - `version?: string` — 新版本号，传入后以 badge 显示在标题旁（原样展示）；点击「立即更新」后按钮进入 loading 并禁用，顶部出现假进度条
 - `pollInterval?: number` — 轮询检查新版本的间隔 ms，默认 0 关闭（/vite 与 /native 内置轮询，主入口需自己触发）
