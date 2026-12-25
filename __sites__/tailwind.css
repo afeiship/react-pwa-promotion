@@ -4,8 +4,8 @@
 @import './component.css';
 @import './site.css';
 
-/* Rspress 通过 html.dark 切换暗色模式 */
-@custom-variant dark (&:where(.dark, .dark *));
+/* Rspress 暗色模式会切换 html.dark / html.rp-dark */
+@custom-variant dark (&:where(.dark, .rp-dark, .dark *, .rp-dark *));
 
 /* 交互组件使用语义化类名，纳入 Tailwind 扫描范围以便按需扩展 */
 @source "./_components";

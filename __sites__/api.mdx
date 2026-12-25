@@ -39,11 +39,11 @@ export interface PwaUpdatePromptProps {
 }
 ```
 
-`/native` 入口额外支持 `swUrl`、`scope`、`skipWaitingMessage`；`/vite` 入口额外支持 `pollInterval`、`position`、`theme` 等展示参数，详见 <Link to="/guides">集成指南</Link>。
+`/native` 入口额外支持 `swUrl`、`scope`、`skipWaitingMessage`；`/vite` 入口额外支持 `pollInterval`、`position`、`theme` 等展示参数，详见 <Link href="/guides">集成指南</Link>。
 
 ## 类名与样式约定
 
 - 根类名固定为 `react-pwa-promotion`，主题追加 `react-pwa-promotion--<theme>`，预设位置追加 `react-pwa-promotion--<position>`。
 - 全部样式从 `@jswork/react-pwa-promotion/style.css` 引入，组件不向 DOM 注入 `<style>`。
-- 主题色与形态通过 `--rpwa-*` 自定义属性覆盖，详见 <Link to="/themes">主题与风格</Link>。
+- 主题色与形态通过 `--rpwa-*` 自定义属性覆盖，详见 <Link href="/themes">主题与风格</Link>。
 - 内置无障碍属性：`role="dialog"`、`aria-live="polite"`、`aria-label` 随语言切换；`prefers-reduced-motion: reduce` 时关闭入场与旋转动画。

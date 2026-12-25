@@ -19,6 +19,7 @@
 - 测试放 `__tests__/`，用 `@rstest/core` 的全局 `describe/it/expect`（`globals: true`），不要引 vitest；`__tests__/rstest.setup.ts` 里注册 jest-dom matchers 与 `afterEach(cleanup)`，别删。
 - Rstest 的 mock 工具是**运行时全局 `rs`**（`rs.fn` / `rs.mocked` / `rs.clearAllMocks`），不要从 `@rstest/core` import `vi`（会得到 undefined）。模块 mock 用 `rs.mock(path, { spy: true })`。
 - 文档站根目录是 `__sites__`（不是 `docs/`）。demo 写在 `jsx preview` 代码块里，`export default` 一个无 props 的组件；文档里的包名 import 通过 Rspress 别名指向 `src/`，改源码即时生效。
+- 文档站的 `@rspress/core/theme` `Link` 组件用 `href`（不是 `to`），传 `to` 会 SSR 成 `href="/"`；Rspress 主题的 `a.rp-link` 样式排在 `globalStyles` 之后，按钮等链接需在 `site.css` 用 `.rp-doc a...` 提高优先级覆盖颜色与下划线。暗色模式类名为 `html.rp-dark`（同时兼容 `html.dark`）。
 - `__sites__/_components/` 放文档站共享交互组件（Playground / 位置矩阵 / 主题画廊 / Stage），**必须用 `_` 前缀目录**：Rspress 会把根目录下非 `_` 前缀的 `.ts/.tsx` 识别为页面路由并触发 SSG 报错。`site.css` 为文档站专属样式，与 `component.css`（库样式）分开由 `tailwind.css` 引入。
 - 多提示并排预览依赖 `.rpwa-stage` 的 `transform: translateZ(0)`：为内部 `position: fixed` 建立包含块，避免提示覆盖整页。
 - 文档站开发/预览端口在 `rspress.config.ts` 的 `builderConfig.server.port` 固定为 4321。

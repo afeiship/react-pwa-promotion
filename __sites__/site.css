@@ -9,6 +9,8 @@
   --doc-text: #0f172a;
   --doc-muted: #64748b;
   --doc-accent: #4f46e5;
+  --doc-accent-hover: #4338ca;
+  --doc-accent-contrast: #fff;
   --doc-accent-soft: #eef2ff;
   --doc-stage-bg: #f8fafc;
   --doc-code-bg: #0f172a;
@@ -17,7 +19,8 @@
   --doc-dot: rgba(100, 116, 139, 0.22);
 }
 
-html.dark {
+html.dark,
+html.rp-dark {
   --doc-bg: #0b1120;
   --doc-surface: #111827;
   --doc-surface-2: #1e293b;
@@ -26,6 +29,8 @@ html.dark {
   --doc-text: #f1f5f9;
   --doc-muted: #94a3b8;
   --doc-accent: #818cf8;
+  --doc-accent-hover: #a5b4fc;
+  --doc-accent-contrast: #0b1120;
   --doc-accent-soft: rgba(129, 140, 248, 0.14);
   --doc-stage-bg: #0f172a;
   --doc-code-bg: #020617;
@@ -145,12 +150,13 @@ html.dark {
 .rpwa-btn--primary {
   border-color: var(--doc-accent);
   background: var(--doc-accent);
-  color: #fff;
+  color: var(--doc-accent-contrast);
 }
 
 .rpwa-btn--primary:hover {
-  background: #4338ca;
-  color: #fff;
+  background: var(--doc-accent-hover);
+  border-color: var(--doc-accent-hover);
+  color: var(--doc-accent-contrast);
 }
 
 .rpwa-btn--active {
@@ -642,6 +648,41 @@ html.dark {
   color: var(--doc-accent);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
+}
+
+/* ---------- 覆盖 Rspress 主题链接样式 ----------
+ * 主题 CSS 中 `.rp-doc :not(...):where(a.rp-link)` 位于本站 globalStyles 之后，
+ * 且优先级与 `.rpwa-btn--primary` 相同，会覆盖按钮文字色并在 hover 加下划线。
+ * 这里用更高优先级统一固定颜色与 text-decoration。 */
+.rp-doc a.rp-link,
+.rp-doc a.rp-link:hover,
+.rp-doc a.rpwa-btn,
+.rp-doc a.rpwa-btn:hover,
+.rp-doc a.rpwa-btn:visited {
+  text-decoration: none;
+}
+
+.rp-doc a.rpwa-btn,
+.rp-doc a.rpwa-btn:visited {
+  color: var(--doc-text);
+}
+
+.rp-doc a.rpwa-btn:hover {
+  color: var(--doc-accent);
+}
+
+.rp-doc a.rpwa-btn.rpwa-btn--primary,
+.rp-doc a.rpwa-btn.rpwa-btn--primary:visited {
+  color: var(--doc-accent-contrast);
+  background: var(--doc-accent);
+  border-color: var(--doc-accent);
+}
+
+.rp-doc a.rpwa-btn.rpwa-btn--primary:hover {
+  color: var(--doc-accent-contrast);
+  background: var(--doc-accent-hover);
+  border-color: var(--doc-accent-hover);
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.18);
 }
 
 @media (max-width: 960px) {

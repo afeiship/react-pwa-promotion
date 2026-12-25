@@ -82,6 +82,6 @@ import './my-skin.css';
 
 1. 在 `src/themes/<name>.ts` 定义 `ThemeDefinition`（`className`、`layout: 'card' | 'bar'`、`closeButton` 等），并注册到 `src/themes/index.ts` 的 `themes` 映射与 `PwaUpdateTheme` 类型。
 2. 在 `src/styles/<name>.scss` 用 Sass BEM 嵌套编写样式，并在 `src/styles/style.scss` 中 `@use`。
-3. 文档站会自动从 `src/styles/style.scss` 编译 `__sites__/component.css`；本页的 <Link to="/playground">交互控制台</Link> 与新主题矩阵即可直接预览。
+3. 文档站会自动从 `src/styles/style.scss` 编译 `__sites__/component.css`；本页的 <Link href="/playground">交互控制台</Link> 与新主题矩阵即可直接预览。
 
-相关实现见 <Link to="/api">API 参考</Link> 与 <Link to="/guides">集成指南</Link>。
+相关实现见 <Link href="/api">API 参考</Link> 与 <Link href="/guides">集成指南</Link>。

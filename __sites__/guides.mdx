@@ -107,4 +107,4 @@ const { needRefresh: [needRefresh, setNeedRefresh], updateServiceWorker } = useR
 
 文档站自身通过 `__sites__/_pwa-update.tsx` 使用 `/native` 入口注册 `__sites__/public/sw.js`，并固定 `theme="weiyun"`、`position="top-right"`。`scripts/stamp.mjs` 会把同一个构建戳写入 HTML 与 `sw.js`，确保每次发版 SW 字节变化、更新提示能被触发。
 
-想调整提示的位置与风格？前往 <Link to="/playground">交互控制台</Link> 试出满意组合，再按 <Link to="/position">位置系统</Link> 与 <Link to="/themes">主题与风格</Link> 的对照表填入项目即可。
+想调整提示的位置与风格？前往 <Link href="/playground">交互控制台</Link> 试出满意组合，再按 <Link href="/position">位置系统</Link> 与 <Link href="/themes">主题与风格</Link> 的对照表填入项目即可。
