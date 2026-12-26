@@ -116,7 +116,7 @@ const { needRefresh: [needRefresh, setNeedRefresh], updateServiceWorker } = useR
 | --- | --- | --- |
 | `default` | 240px 紧凑卡片，右上角关闭 + 底部右对齐小按钮 | `src/styles/base.scss` |
 | `weiyun` | 280px 卡片，标题 + 描述 + 通栏主按钮 | `src/styles/weiyun.scss` |
-| `toast` | 深色渐变胶囊条，≤639px 堆叠成小卡片 | `src/styles/toast.scss` |
+| `toast` | 深色渐变胶囊条，≤639px 收成卡片（勾+文案+关闭一行、按钮通栏） | `src/styles/toast.scss` |
 
 样式用 **Sass BEM 嵌套**编写，组件本身不往 DOM 注入 `<style>`。新增主题：在 `src/themes/` 建配置、`src/styles/` 建 scss，注册到 `themes/index.ts` 并在 `style.scss` 加一行 `@use`。
 

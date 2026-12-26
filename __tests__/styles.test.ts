@@ -19,3 +19,24 @@ describe('position styles', () => {
     expect(toast).toContain('max-width: calc(100% - 32px)');
   });
 });
+
+describe('toast narrow layout', () => {
+  const narrow = () => {
+    const toast = readStyle('toast.scss');
+    return toast.slice(toast.indexOf('@media (max-width: 639px)'));
+  };
+
+  it('uses a two-row grid instead of stacking every child in a column', () => {
+    const block = narrow();
+    expect(block).toContain('grid-template-areas');
+    expect(block).not.toContain('flex-direction: column');
+    expect(block).toContain('"icon label close"');
+    expect(block).toContain('"btn btn btn"');
+  });
+
+  it('takes the available width instead of shrink-to-fit so the card is not squeezed', () => {
+    const block = narrow();
+    expect(block).toContain('width: min(calc(100% - 32px), 420px)');
+    expect(block).toContain('white-space: normal');
+  });
+});

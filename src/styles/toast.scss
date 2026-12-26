@@ -1,4 +1,4 @@
-/* Toast：深色渐变胶囊条（绿色勾 + 单行文案 + 蓝色胶囊按钮），窄屏堆叠成小卡片 */
+/* Toast：深色渐变胶囊条（绿色勾 + 单行文案 + 蓝色胶囊按钮），窄屏收成卡片：勾+文案+关闭一行、按钮通栏 */
 $p: react-pwa-promotion;
 
 .#{$p}--toast {
@@ -32,8 +32,12 @@ $p: react-pwa-promotion;
   }
 
   .#{$p}__label {
+    /* 横条里文案不换行；超长时省略号截断，别把胶囊撑出 max-width */
+    min-width: 0;
+    overflow: hidden;
     font-weight: 500;
     white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .#{$p}__close {
@@ -102,18 +106,49 @@ $p: react-pwa-promotion;
     }
   }
 
+  /* 窄屏收成卡片：勾 + 文案 + 关闭 一行，按钮通栏。
+     用 grid 而不是 flex-direction:column —— 竖排 flex 会让「×」自己占一行，
+     而根节点的 fit-content 宽度又被 nowrap 文案挤成一条窄卡，看起来就是散的。 */
   @media (max-width: 639px) {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding: 16px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon label close"
+      "btn btn btn";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 10px;
+    /* 卡片占满可用宽度（两侧各留 16px），桌面上限 420px，不再 shrink-to-fit */
+    width: min(calc(100% - 32px), 420px);
+    padding: 12px 12px 12px 14px;
     border-radius: 16px;
 
+    .#{$p}__icon {
+      grid-area: icon;
+    }
+
     .#{$p}__label {
+      grid-area: label;
+      overflow: visible;
       text-align: left;
+      /* 卡片里允许换行：320 及以下也不会横向溢出 */
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 20px;
+    }
+
+    .#{$p}__close {
+      grid-area: close;
+      justify-self: end;
+      /* 触摸目标从 26 提到 32，仍不破坏一行三列的对齐 */
+      width: 32px;
+      height: 32px;
     }
 
     .#{$p}__btn {
+      grid-area: btn;
+      width: 100%;
+      min-height: 40px;
       padding: 10px 16px;
     }
   }
