@@ -1,72 +1,80 @@
-/* Toast：深色渐变胶囊条（绿色勾 + 单行文案 + 蓝色胶囊按钮），窄屏收成卡片：勾+文案+关闭一行、按钮通栏 */
+/* Toast：深色/浅色两版同构卡片（上箭头图标 + 标题/副行 + 蓝色更新按钮 + 右上角关闭）。
+   规格：卡片圆角 18 / 图标 44 / 标题 16 / 副行 13 / 按钮 28 高 · 14px 字 · 圆角 8。
+   关闭按钮坐满右上角（top:0;right:0），外层圆角绑定卡片圆角，由根节点的
+   overflow:hidden 裁出那道弧——改 --rpwa-radius 时两者一起变，不用手调。
+
+   三个主题名共用一套骨架，只换颜色变量：
+     toast / toast-dark  → 深色石板（默认）
+     toast-light         → 白卡浅色 */
 $p: react-pwa-promotion;
 
-.#{$p}--toast {
-  --rpwa-bg: linear-gradient(to right, #1e293b, #334155);
-  --rpwa-color: #fff;
-  --rpwa-border: transparent;
-  --rpwa-radius: 999px;
-  --rpwa-radius-sm: 999px;
-  --rpwa-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
-  --rpwa-accent: #3b82f6;
-  --rpwa-progress-bg: rgba(255, 255, 255, 0.35);
+/* 选出来一起写共用骨架 */
+$toast-sel: '.#{$p}--toast, .#{$p}--toast-dark, .#{$p}--toast-light';
+
+#{$toast-sel} {
+  /* 与底色无关的变量集中在共用块里 */
+  --rpwa-radius: 18px;
+  --rpwa-radius-sm: 8px;
+  --rpwa-accent: #2f6bf6;
+  --rpwa-btn-primary-bg: #2f6bf6;
+  --rpwa-btn-primary-color: #fff;
+  --rpwa-btn-primary-bg-hover: #2559d8;
+  --rpwa-progress-bg: linear-gradient(to right, #4f86ff, #2f6bf6);
+  /* 深色底可以吃重阴影，浅色底会把同一份投影读成一团雾，所以两者分开给 */
+  --rpwa-icon-shadow: 0 6px 16px rgba(43, 99, 238, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --rpwa-btn-glow: 0 6px 16px rgba(47, 107, 246, 0.32);
 
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: fit-content;
-  max-width: calc(100% - 32px);
-  padding: 10px 14px 10px 22px;
+  max-width: calc(100% - 24px);
+  /* 右侧多留 46px：36px 角块 + 10px 间距，保证按钮不压到关闭块 */
+  padding: 14px 46px 14px 14px;
+  border-radius: var(--rpwa-radius);
   font-size: 14px;
+  line-height: 1.24;
 
   .#{$p}__icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: none;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #22c55e;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #3d78ff 0%, #2b63ee 62%, #2050d6 100%);
     color: #fff;
+    box-shadow: var(--rpwa-icon-shadow);
   }
 
-  .#{$p}__label {
-    /* 横条里文案不换行；超长时省略号截断，别把胶囊撑出 max-width */
+  .#{$p}__body {
+    flex: 1 1 auto;
     min-width: 0;
+  }
+
+  /* 覆盖 base.scss 的 flex 标题（那是卡片布局的样式） */
+  .#{$p}__title {
+    display: block;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.2px;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
 
-  .#{$p}__close {
-    /* 覆盖 base.scss 的绝对定位，回到横条 flex 流中 */
-    position: static;
-    top: auto;
-    right: auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: 26px;
-    height: 26px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: none;
-    color: rgba(255, 255, 255, 0.6);
-    cursor: pointer;
-
-    &:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    &:focus-visible {
-      outline: 2px solid #93c5fd;
-      outline-offset: 1px;
-    }
+  .#{$p}__meta {
+    margin-top: 3px;
+    overflow: hidden;
+    color: var(--rpwa-muted);
+    font-size: 13px;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .#{$p}__btn {
@@ -75,81 +83,166 @@ $p: react-pwa-promotion;
     justify-content: center;
     gap: 6px;
     flex: none;
-    padding: 6px 16px;
+    height: 28px;
+    min-width: 45px;
+    padding: 0 15px;
     border: none;
-    border-radius: 999px;
-    background: linear-gradient(to right, #3b82f6, #2563eb);
-    color: #fff;
+    border-radius: var(--rpwa-radius-sm);
+    background: var(--rpwa-btn-primary-bg);
+    color: var(--rpwa-btn-primary-color);
     font: inherit;
     font-size: 14px;
     font-weight: 600;
-    cursor: pointer;
-    transition: opacity 0.15s, transform 0.15s;
+    letter-spacing: 0.3px;
+    box-shadow: var(--rpwa-btn-glow);
+    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
 
-    &:disabled {
-      cursor: default;
-      opacity: 0.6;
+    &:not(:disabled):hover {
+      background: var(--rpwa-btn-primary-bg-hover);
     }
 
-    &:active:not(:disabled) {
-      transform: scale(0.97);
+    &:not(:disabled):active {
+      transform: scale(0.96);
+    }
+
+    /* 更新中不要灰下去：这时卡片要说的只剩进度和转圈 */
+    &:disabled {
+      opacity: 1;
     }
 
     &:focus-visible {
       outline: 2px solid #93c5fd;
       outline-offset: 2px;
     }
+  }
 
-    /* loading 时图标原地旋转（RefreshIcon 加 __spin 类） */
-    .#{$p}__spin {
-      animation: react-pwa-promotion-spin 0.8s linear infinite;
+  /* 更新中：按钮原地收成 28 圆，宽度变化由 min-width 兜住，卡片不会被撑开后塌回去 */
+  .#{$p}__btn--loading {
+    width: 28px;
+    min-width: 28px;
+    padding: 0;
+    border-radius: 50%;
+    background: #2b63ee;
+    box-shadow: none;
+  }
+
+  .#{$p}__btn--loading .#{$p}__btn-text {
+    display: none;
+  }
+
+  /* base.scss 的 __spin 是给卡片布局画的 10px 圆环（用 border 画），
+     toast 里 __spin 挂在 <svg> 上，必须去掉 border 只留旋转 */
+  .#{$p}__icon .#{$p}__spin {
+    width: 20px;
+    height: 20px;
+    border: 0;
+  }
+
+  .#{$p}__btn .#{$p}__spin {
+    width: 14px;
+    height: 14px;
+    border: 0;
+  }
+
+  .#{$p}__close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: inline-flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    width: 36px;
+    height: 36px;
+    padding: 11px 11px 0 0;
+    border: none;
+    /* 右上外弧 = 卡片圆角，另一角自己收个 18px 的弯 */
+    border-radius: 0 var(--rpwa-radius) 0 18px;
+    background: var(--rpwa-close-bg);
+    color: var(--rpwa-close-color);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover {
+      background: var(--rpwa-close-bg-hover);
+      color: var(--rpwa-close-color-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #93c5fd;
+      outline-offset: -2px;
     }
   }
 
-  /* 窄屏收成卡片：勾 + 文案 + 关闭 一行，按钮通栏。
-     用 grid 而不是 flex-direction:column —— 竖排 flex 会让「×」自己占一行，
-     而根节点的 fit-content 宽度又被 nowrap 文案挤成一条窄卡，看起来就是散的。 */
-  @media (max-width: 639px) {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      "icon label close"
-      "btn btn btn";
-    align-items: center;
-    column-gap: 8px;
-    row-gap: 10px;
-    /* 卡片占满可用宽度（两侧各留 16px），桌面上限 420px，不再 shrink-to-fit */
-    width: min(calc(100% - 32px), 420px);
-    padding: 12px 12px 12px 14px;
-    border-radius: 16px;
+  /* 进度条从顶部改到底部，贴着卡片下沿走 */
+  .#{$p}__progress {
+    top: auto;
+    bottom: 0;
+    height: 2px;
+    background: var(--rpwa-progress-bg);
+    transition: width 0.3s ease-out;
+  }
+
+  /* 320 一档：图标和字号各收一点，标题仍能完整显示 */
+  @media (max-width: 359px) {
+    gap: 10px;
+    padding: 12px 40px 12px 12px;
 
     .#{$p}__icon {
-      grid-area: icon;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
     }
 
-    .#{$p}__label {
-      grid-area: label;
-      overflow: visible;
-      text-align: left;
-      /* 卡片里允许换行：320 及以下也不会横向溢出 */
-      white-space: normal;
-      overflow-wrap: anywhere;
-      line-height: 20px;
+    .#{$p}__title {
+      font-size: 15px;
     }
 
     .#{$p}__close {
-      grid-area: close;
-      justify-self: end;
-      /* 触摸目标从 26 提到 32，仍不破坏一行三列的对齐 */
       width: 32px;
       height: 32px;
-    }
-
-    .#{$p}__btn {
-      grid-area: btn;
-      width: 100%;
-      min-height: 40px;
-      padding: 10px 16px;
+      padding: 9px 9px 0 0;
+      border-radius: 0 var(--rpwa-radius) 0 16px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .#{$p}__btn {
+      transition: none;
+    }
+
+    .#{$p}__progress {
+      transition: none;
+    }
+  }
+}
+
+/* 深色（toast 与 toast-dark 是同一套，toast 只为向后兼容保留） */
+.#{$p}--toast,
+.#{$p}--toast-dark {
+  --rpwa-bg: linear-gradient(155deg, #33415a 0%, #283448 45%, #1f2b3d 100%);
+  --rpwa-color: #fff;
+  --rpwa-muted: #9aa7bb;
+  --rpwa-border: rgba(255, 255, 255, 0.07);
+  --rpwa-shadow: 0 16px 38px rgba(12, 20, 33, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --rpwa-hover-bg: rgba(255, 255, 255, 0.12);
+  --rpwa-close-bg: rgba(255, 255, 255, 0.055);
+  --rpwa-close-color: rgba(255, 255, 255, 0.7);
+  --rpwa-close-bg-hover: rgba(255, 255, 255, 0.13);
+  --rpwa-close-color-hover: #fff;
+}
+
+/* 浅色：白卡，蓝绿原样保留，只换底与字色 */
+.#{$p}--toast-light {
+  --rpwa-bg: #fbfcfe;
+  --rpwa-color: #0b0d12;
+  --rpwa-muted: #6b7688;
+  --rpwa-border: rgba(15, 26, 43, 0.06);
+  --rpwa-shadow: 0 14px 32px rgba(31, 45, 70, 0.13), 0 2px 6px rgba(31, 45, 70, 0.05);
+  --rpwa-hover-bg: rgba(15, 26, 43, 0.06);
+  --rpwa-close-bg: rgba(15, 26, 43, 0.04);
+  --rpwa-close-color: #8d97a6;
+  --rpwa-close-bg-hover: rgba(15, 26, 43, 0.08);
+  --rpwa-close-color-hover: #3f4a5a;
+  --rpwa-icon-shadow: 0 5px 12px rgba(43, 99, 238, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --rpwa-btn-glow: 0 5px 12px rgba(47, 107, 246, 0.24);
 }

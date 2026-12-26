@@ -37,7 +37,7 @@ import { Link } from '@rspress/core/theme';
   <div className="rpwa-feature">
     <div className="rpwa-feature__icon">◈</div>
     <h3 className="rpwa-feature__title">三套内置风格</h3>
-    <p className="rpwa-feature__desc">default 紧凑卡片、weiyun 微云风卡片、toast 深色胶囊条，卡片与横条两种布局。</p>
+    <p className="rpwa-feature__desc">default 紧凑卡片、weiyun 微云风卡片、toast 深色石板卡与白卡浅色版，卡片与横条两种布局。</p>
   </div>
   <div className="rpwa-feature">
     <div className="rpwa-feature__icon">✦</div>
@@ -66,7 +66,7 @@ import PwaUpdatePrompt from '@jswork/react-pwa-promotion';
 import '@jswork/react-pwa-promotion/style.css';
 
 const positions = ['top-right', 'top-center', 'bottom-center', 'bottom-left'];
-const themes = ['default', 'weiyun', 'toast'];
+const themes = ['default', 'weiyun', 'toast-dark', 'toast-light'];
 
 export default () => {
   const [position, setPosition] = useState('top-right');

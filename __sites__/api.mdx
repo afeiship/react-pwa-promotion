@@ -23,7 +23,12 @@ export type PwaUpdatePosition =
 
 export type PwaUpdateLang = 'zh-CN' | 'en-US';
 
-export type PwaUpdateTheme = 'default' | 'weiyun' | 'toast';
+export type PwaUpdateTheme =
+  | 'default'
+  | 'weiyun'
+  | 'toast'
+  | 'toast-dark'
+  | 'toast-light';
 
 export interface PwaUpdatePromptProps {
   open?: boolean;

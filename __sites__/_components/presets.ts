@@ -31,7 +31,9 @@ export interface ThemePreset {
 export const THEMES: ThemePreset[] = [
   { value: 'default', label: 'default', desc: '240px 紧凑卡片，右对齐小按钮', layout: 'card', swatch: '#6366f1' },
   { value: 'weiyun', label: 'weiyun', desc: '280px 微云风卡片，通栏主按钮', layout: 'card', swatch: '#1f6cff' },
-  { value: 'toast', label: 'toast', desc: '深色渐变胶囊条，窄屏收成卡片', layout: 'bar', swatch: '#334155' }
+  { value: 'toast', label: 'toast', desc: '深色石板卡片，图标 + 标题/副行 + 更新按钮', layout: 'bar', swatch: '#283448' },
+  { value: 'toast-dark', label: 'toast-dark', desc: '同 toast 深色，命名成对供切换', layout: 'bar', swatch: '#283448' },
+  { value: 'toast-light', label: 'toast-light', desc: '白卡浅色，蓝绿不变只换底色', layout: 'bar', swatch: '#fbfcfe' }
 ];
 
 export const LANGS: { value: PwaUpdateLang; label: string }[] = [

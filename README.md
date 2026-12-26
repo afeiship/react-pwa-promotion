@@ -106,9 +106,9 @@ const { needRefresh: [needRefresh, setNeedRefresh], updateServiceWorker } = useR
 | `pollInterval` | `number` | `0` | 轮询间隔 ms，`0` 关闭；页面隐藏暂停 |
 | `position` | `PwaUpdatePosition \| CSSProperties` | `'top-right'` | 六个预设位置或自定义坐标 |
 | `className` | `string` | — | 追加根类名 |
-| `theme` | `PwaUpdateTheme` | `'default'` | 内置主题：`default` / `weiyun` / `toast` |
+| `theme` | `PwaUpdateTheme` | `'default'` | 内置主题：`default` / `weiyun` / `toast`（= `toast-dark`）/ `toast-light` |
 | `lang` | `PwaUpdateLang` | 跟随 `navigator.language` | `'zh-CN' \| 'en-US'` |
-| `version` | `string` | — | 标题旁 badge |
+| `version` | `string` | — | 标题旁 badge；toast 主题里作为副行 |
 
 ## 主题
 
@@ -116,7 +116,8 @@ const { needRefresh: [needRefresh, setNeedRefresh], updateServiceWorker } = useR
 | --- | --- | --- |
 | `default` | 240px 紧凑卡片，右上角关闭 + 底部右对齐小按钮 | `src/styles/base.scss` |
 | `weiyun` | 280px 卡片，标题 + 描述 + 通栏主按钮 | `src/styles/weiyun.scss` |
-| `toast` | 深色渐变胶囊条，≤639px 收成卡片（勾+文案+关闭一行、按钮通栏） | `src/styles/toast.scss` |
+| `toast` / `toast-dark` | 深色石板卡片：44px 图标 + 标题/副行 + 28px 蓝色更新按钮，关闭坐满右上角 | `src/styles/toast.scss` |
+| `toast-light` | 同构白卡版，尺寸一致，只换底色与字色 | `src/styles/toast.scss` |
 
 样式用 **Sass BEM 嵌套**编写，组件本身不往 DOM 注入 `<style>`。新增主题：在 `src/themes/` 建配置、`src/styles/` 建 scss，注册到 `themes/index.ts` 并在 `style.scss` 加一行 `@use`。
 

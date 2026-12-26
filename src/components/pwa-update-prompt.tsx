@@ -90,6 +90,7 @@ export default function PwaUpdatePrompt({
       {themeDef.layout === 'bar' ? (
         <BarLayout
           copy={copy}
+          version={version}
           closeLabel={closeLabel}
           updating={updating}
           onDismiss={dismiss}
