@@ -1,5 +1,5 @@
 /** 横条布局（toast）：圆角方形图标 + 标题/副行 + 蓝色更新按钮 + 右上角关闭。
- *  更新中图标与按钮原地换成转圈，尺寸不变，避免布局跳动。
+ *  更新中只有按钮原地收成转圈，左侧图标保持不动，避免整卡像在刷新。
  *  副行只在传了 version 时出现。 */
 
 import type { UpdateCopy } from '../constants';
@@ -27,7 +27,7 @@ export default function BarLayout({
   return (
     <>
       <div className={`${CLASS_NAME}__icon`} aria-hidden="true">
-        {updating ? <RefreshIcon spinning size={20} /> : <ArrowUpIcon size={18} />}
+        <ArrowUpIcon size={18} />
       </div>
       <div className={`${CLASS_NAME}__body`}>
         <div className={`${CLASS_NAME}__title`}>{copy.title}</div>

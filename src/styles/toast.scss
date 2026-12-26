@@ -132,12 +132,6 @@ $toast-sel: '.#{$p}--toast, .#{$p}--toast-dark, .#{$p}--toast-light';
 
   /* base.scss 的 __spin 是给卡片布局画的 10px 圆环（用 border 画），
      toast 里 __spin 挂在 <svg> 上，必须去掉 border 只留旋转 */
-  .#{$p}__icon .#{$p}__spin {
-    width: 20px;
-    height: 20px;
-    border: 0;
-  }
-
   .#{$p}__btn .#{$p}__spin {
     width: 14px;
     height: 14px;
