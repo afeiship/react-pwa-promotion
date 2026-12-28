@@ -16,27 +16,23 @@ describe('position styles', () => {
   it('sizes the toast bar by content so centered layouts never clip actions', () => {
     const toast = readStyle('toast.scss');
     expect(toast).toContain('width: fit-content');
-    expect(toast).toContain('max-width: calc(100% - 32px)');
+    expect(toast).toContain('max-width: calc(100% - 24px)');
   });
 });
 
-describe('toast narrow layout', () => {
-  const narrow = () => {
-    const toast = readStyle('toast.scss');
-    return toast.slice(toast.indexOf('@media (max-width: 639px)'));
-  };
+describe('toast single style', () => {
+  const toast = () => readStyle('toast.scss');
 
-  it('uses a two-row grid instead of stacking every child in a column', () => {
-    const block = narrow();
-    expect(block).toContain('grid-template-areas');
-    expect(block).not.toContain('flex-direction: column');
-    expect(block).toContain('"icon label close"');
-    expect(block).toContain('"btn btn btn"');
+  it('defines only one toast theme without light/dark variants', () => {
+    const block = toast();
+    expect(block).toContain('.#{$p}--toast {');
+    expect(block).not.toContain('toast-dark');
+    expect(block).not.toContain('toast-light');
   });
 
-  it('takes the available width instead of shrink-to-fit so the card is not squeezed', () => {
-    const block = narrow();
-    expect(block).toContain('width: min(calc(100% - 32px), 420px)');
-    expect(block).toContain('white-space: normal');
+  it('trims spacing and icon size on narrow screens', () => {
+    const block = toast().slice(toast().indexOf('@media (max-width: 359px)'));
+    expect(block).toContain('width: 38px');
+    expect(block).not.toContain('flex-direction: column');
   });
 });

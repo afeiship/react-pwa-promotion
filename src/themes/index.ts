@@ -2,7 +2,7 @@ import type { PwaUpdateTheme } from '../types';
 import type { ThemeDefinition } from './types';
 import { defaultTheme } from './default';
 import { weiyunTheme } from './weiyun';
-import { toastDarkTheme, toastLightTheme, toastTheme } from './toast';
+import { toastTheme } from './toast';
 
 export type { ThemeDefinition };
 
@@ -10,7 +10,5 @@ export type { ThemeDefinition };
 export const themes: Record<PwaUpdateTheme, ThemeDefinition> = {
   default: defaultTheme,
   weiyun: weiyunTheme,
-  toast: toastTheme,
-  'toast-dark': toastDarkTheme,
-  'toast-light': toastLightTheme
+  toast: toastTheme
 };

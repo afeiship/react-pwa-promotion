@@ -11,8 +11,7 @@ export type PwaUpdatePosition =
 export type PwaUpdateLang = 'zh-CN' | 'en-US';
 
 /** 内置主题预设，各自定义在 src/themes/<name>.ts，样式在 src/styles/<name>.scss */
-/** 内置主题：toast 为向后兼容保留（等同 toast-dark），深浅成对用 toast-dark / toast-light */
-export type PwaUpdateTheme = 'default' | 'weiyun' | 'toast' | 'toast-dark' | 'toast-light';
+export type PwaUpdateTheme = 'default' | 'weiyun' | 'toast';
 
 export interface PwaUpdatePromptProps {
   /** 是否有新版本待更新，由宿主的 Service Worker 状态提供；开启 pollInterval 后可不传 */

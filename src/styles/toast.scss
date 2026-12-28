@@ -1,26 +1,27 @@
-/* Toast：深色/浅色两版同构卡片（上箭头图标 + 标题/副行 + 蓝色更新按钮 + 右上角关闭）。
+/* Toast：深色石板卡片（上箭头图标 + 标题/副行 + 蓝色更新按钮 + 右上角关闭）。
    规格：卡片圆角 18 / 图标 44 / 标题 16 / 副行 13 / 按钮 28 高 · 14px 字 · 圆角 8。
    关闭按钮坐满右上角（top:0;right:0），外层圆角绑定卡片圆角，由根节点的
-   overflow:hidden 裁出那道弧——改 --rpwa-radius 时两者一起变，不用手调。
-
-   三个主题名共用一套骨架，只换颜色变量：
-     toast / toast-dark  → 深色石板（默认）
-     toast-light         → 白卡浅色 */
+   overflow:hidden 裁出那道弧——改 --rpwa-radius 时两者一起变，不用手调。 */
 $p: react-pwa-promotion;
 
-/* 选出来一起写共用骨架 */
-$toast-sel: '.#{$p}--toast, .#{$p}--toast-dark, .#{$p}--toast-light';
-
-#{$toast-sel} {
-  /* 与底色无关的变量集中在共用块里 */
+.#{$p}--toast {
+  --rpwa-bg: linear-gradient(155deg, #33415a 0%, #283448 45%, #1f2b3d 100%);
+  --rpwa-color: #fff;
+  --rpwa-muted: #9aa7bb;
+  --rpwa-border: rgba(255, 255, 255, 0.07);
+  --rpwa-shadow: 0 16px 38px rgba(12, 20, 33, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   --rpwa-radius: 18px;
   --rpwa-radius-sm: 8px;
+  --rpwa-hover-bg: rgba(255, 255, 255, 0.12);
   --rpwa-accent: #2f6bf6;
   --rpwa-btn-primary-bg: #2f6bf6;
   --rpwa-btn-primary-color: #fff;
   --rpwa-btn-primary-bg-hover: #2559d8;
   --rpwa-progress-bg: linear-gradient(to right, #4f86ff, #2f6bf6);
-  /* 深色底可以吃重阴影，浅色底会把同一份投影读成一团雾，所以两者分开给 */
+  --rpwa-close-bg: rgba(255, 255, 255, 0.055);
+  --rpwa-close-color: rgba(255, 255, 255, 0.7);
+  --rpwa-close-bg-hover: rgba(255, 255, 255, 0.13);
+  --rpwa-close-color-hover: #fff;
   --rpwa-icon-shadow: 0 6px 16px rgba(43, 99, 238, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   --rpwa-btn-glow: 0 6px 16px rgba(47, 107, 246, 0.32);
 
@@ -208,35 +209,4 @@ $toast-sel: '.#{$p}--toast, .#{$p}--toast-dark, .#{$p}--toast-light';
       transition: none;
     }
   }
-}
-
-/* 深色（toast 与 toast-dark 是同一套，toast 只为向后兼容保留） */
-.#{$p}--toast,
-.#{$p}--toast-dark {
-  --rpwa-bg: linear-gradient(155deg, #33415a 0%, #283448 45%, #1f2b3d 100%);
-  --rpwa-color: #fff;
-  --rpwa-muted: #9aa7bb;
-  --rpwa-border: rgba(255, 255, 255, 0.07);
-  --rpwa-shadow: 0 16px 38px rgba(12, 20, 33, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --rpwa-hover-bg: rgba(255, 255, 255, 0.12);
-  --rpwa-close-bg: rgba(255, 255, 255, 0.055);
-  --rpwa-close-color: rgba(255, 255, 255, 0.7);
-  --rpwa-close-bg-hover: rgba(255, 255, 255, 0.13);
-  --rpwa-close-color-hover: #fff;
-}
-
-/* 浅色：白卡，蓝绿原样保留，只换底与字色 */
-.#{$p}--toast-light {
-  --rpwa-bg: #fbfcfe;
-  --rpwa-color: #0b0d12;
-  --rpwa-muted: #6b7688;
-  --rpwa-border: rgba(15, 26, 43, 0.06);
-  --rpwa-shadow: 0 14px 32px rgba(31, 45, 70, 0.13), 0 2px 6px rgba(31, 45, 70, 0.05);
-  --rpwa-hover-bg: rgba(15, 26, 43, 0.06);
-  --rpwa-close-bg: rgba(15, 26, 43, 0.04);
-  --rpwa-close-color: #8d97a6;
-  --rpwa-close-bg-hover: rgba(15, 26, 43, 0.08);
-  --rpwa-close-color-hover: #3f4a5a;
-  --rpwa-icon-shadow: 0 5px 12px rgba(43, 99, 238, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  --rpwa-btn-glow: 0 5px 12px rgba(47, 107, 246, 0.24);
 }
