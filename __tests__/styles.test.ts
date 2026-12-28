@@ -32,7 +32,7 @@ describe('toast single style', () => {
 
   it('trims spacing and icon size on narrow screens', () => {
     const block = toast().slice(toast().indexOf('@media (max-width: 359px)'));
-    expect(block).toContain('width: 38px');
+    expect(block).toContain('width: 32px');
     expect(block).not.toContain('flex-direction: column');
   });
 });

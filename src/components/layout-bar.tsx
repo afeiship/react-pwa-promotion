@@ -27,7 +27,7 @@ export default function BarLayout({
   return (
     <>
       <div className={`${CLASS_NAME}__icon`} aria-hidden="true">
-        <ArrowUpIcon size={18} />
+        <ArrowUpIcon size={16} />
       </div>
       <div className={`${CLASS_NAME}__body`}>
         <div className={`${CLASS_NAME}__title`}>{copy.title}</div>
@@ -51,7 +51,7 @@ export default function BarLayout({
         className={`${CLASS_NAME}__close`}
         aria-label={closeLabel}
         onClick={onDismiss}>
-        <CloseIcon size={13} />
+        <CloseIcon size={11} />
       </button>
     </>
   );
